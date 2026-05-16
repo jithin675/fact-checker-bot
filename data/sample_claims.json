@@ -1,0 +1,32 @@
+[
+    {
+        "text": "Water boils at 100 degrees Celsius at standard atmospheric pressure.",
+        "type": "claim",
+        "expected_assessment": "True"
+    },
+    {
+        "text": "I really love watching movies on rainy days, it's the best.",
+        "type": "opinion",
+        "expected_assessment": "None (Bot should stop)"
+    },
+    {
+        "text": "Barack Obama was the 44th President of the United States.",
+        "type": "claim",
+        "expected_assessment": "True"
+    },
+    {
+        "text": "The Earth is flat and shaped like a giant disc.",
+        "type": "claim",
+        "expected_assessment": "False"
+    },
+    {
+        "text": "Pineapple is the absolute worst pizza topping ever invented.",
+        "type": "opinion",
+        "expected_assessment": "None (Bot should stop)"
+    },
+    {
+        "text": "Albert Einstein invented the lightbulb in 1879.",
+        "type": "claim",
+        "expected_assessment": "False"
+    }
+]

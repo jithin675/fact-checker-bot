@@ -1,0 +1,7 @@
+# Python Dependencies
+streamlit==1.45.1
+transformers==5.8.1
+torch==2.12.0
+torchvision==0.27.0
+requests
+scikit-learn
