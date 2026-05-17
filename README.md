@@ -1,23 +1,22 @@
-# 🤖 Fact-Check & Q&A Social Media Bot
+# Fact-Check & Q&A Social Media Bot
 
 A modular, local-first AI agent designed to detect factual claims in social media posts, retrieve evidence from the web, and use RAG (Retrieval-Augmented Generation) with NLI logic models to verify the truthfulness of the claim.
 
-## 🚀 Features
+## Features
 - **Claim Detection:** Distinguishes between objective factual claims and subjective personal opinions using `facebook/bart-large-mnli` and keyword heuristics.
 - **Evidence Retrieval:** Automatically queries the entire internet using DuckDuckGo Web Search (`ddgs`) to fetch the top 3 relevant text snippets.
 - **RAG Generation:** Uses Natural Language Inference (`cross-encoder/nli-deberta-v3-small`) to strictly compare the claim against the evidence, preventing hallucinations.
 - **Explainability:** Displays confidence scores, reasoning, and source citations.
 - **High Performance:** Designed to run entirely locally in under 3 seconds.
 
-## 📁 Project Structure
+## Project Structure
 - `app/main.py`: The Streamlit User Interface.
 - `app/detector.py`: AI Module for classifying text as facts or opinions.
 - `app/retriever.py`: Module for searching the web and extracting evidence snippets.
 - `app/generator.py`: NLI Logic module for producing the final True/False/Unverifiable assessment.
-- `data/sample_claims.json`: Test data for evaluation.
-- `notebooks/colab_fact_check_bot.ipynb`: Standalone Colab notebook of the full pipeline.
+- `colab_fact_check_bot.ipynb`: Standalone Colab notebook of the full pipeline.
 
-## 🛠️ Setup Instructions
+## Setup Instructions
 1. Clone this repository.
 2. Create a virtual environment (optional but recommended).
 3. Install dependencies:
@@ -31,7 +30,7 @@ A modular, local-first AI agent designed to detect factual claims in social medi
 
 ---
 
-## 📊 Evaluation Metrics Guide (For Developers)
+## Evaluation Metrics Guide (For Developers)
 
 To evaluate this system scientifically, we track several key AI/ML metrics.
 
