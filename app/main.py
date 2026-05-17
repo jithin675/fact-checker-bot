@@ -14,9 +14,9 @@ def load_models():
     return detector, retriever, generator
 
 def main():
-    st.set_page_config(page_title="Fact-Check Bot", page_icon="🤖", layout="centered")
+    st.set_page_config(page_title="Fact-Check Bot", layout="centered")
     
-    st.title("🤖 Fact-Check & Q&A Social Media Bot")
+    st.title("Fact-Check & Q&A Social Media Bot")
     st.write("Paste a social media post below to verify its claims!")
 
     # Load models
@@ -40,21 +40,21 @@ def main():
         with st.status("Analyzing input...") as status:
             
             # --- STEP 1: Claim Detection ---
-            st.write("🕵️ Checking if this is a factual claim...")
+            st.write("Checking if this is a factual claim...")
             is_claim = detector.detect(user_input)
             
             if not is_claim:
                 status.update(label="Analysis Complete", state="complete")
-                st.info("👋 **Bot says:** This looks like a personal opinion, emotion, or an unverifiable statement. I can only fact-check objective claims!")
+                st.info("**Bot says:** This looks like a personal opinion, emotion, or an unverifiable statement. I can only fact-check objective claims!")
                 return
                 
             # --- STEP 2: Evidence Retrieval ---
-            st.write("🔍 Factual claim detected! Searching Wikipedia for evidence...")
+            st.write("Factual claim detected! Searching Wikipedia for evidence...")
             start_time = time.time() # Start stopwatch for performance metric!
             evidence = retriever.retrieve(user_input)
             
             # --- STEP 3: RAG Generation ---
-            st.write("🧠 Reading evidence and analyzing logic...")
+            st.write("Reading evidence and analyzing logic...")
             result = generator.analyze_claim(user_input, evidence)
             
             end_time = time.time()
@@ -63,7 +63,7 @@ def main():
 
         # --- FINAL OUTPUT ---
         st.divider()
-        st.subheader("📊 Fact-Check Results")
+        st.subheader("Fact-Check Results")
         
         # Color code the answer dynamically
         if result["answer"] == "True":
@@ -79,9 +79,9 @@ def main():
         
         # Expandable box for explainability
         with st.expander("Show Evidence Source"):
-            st.write(f"**Most Relevant Sentence:** *\"{result['top_evidence']}\"*")
+            st.write(f"**Exact Text Used for AI Reasoning:** *\"{result['top_evidence']}\"*")
             st.markdown("---")
-            st.write(f"**Full Wikipedia Summary:**\n{evidence}")
+            st.write(f"**Full Web Search Evidence:**\n{evidence}")
 
 if __name__ == "__main__":
     main()

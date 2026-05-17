@@ -1,10 +1,10 @@
 # 🤖 Fact-Check & Q&A Social Media Bot
 
-A modular, local-first AI agent designed to detect factual claims in social media posts, retrieve evidence from Wikipedia, and use RAG (Retrieval-Augmented Generation) with NLI logic models to verify the truthfulness of the claim.
+A modular, local-first AI agent designed to detect factual claims in social media posts, retrieve evidence from the web, and use RAG (Retrieval-Augmented Generation) with NLI logic models to verify the truthfulness of the claim.
 
 ## 🚀 Features
 - **Claim Detection:** Distinguishes between objective factual claims and subjective personal opinions using `facebook/bart-large-mnli` and keyword heuristics.
-- **Evidence Retrieval:** Automatically queries the Wikipedia REST API to fetch the top 3 sentences of relevant evidence.
+- **Evidence Retrieval:** Automatically queries the entire internet using DuckDuckGo Web Search (`ddgs`) to fetch the top 3 relevant text snippets.
 - **RAG Generation:** Uses Natural Language Inference (`cross-encoder/nli-deberta-v3-small`) to strictly compare the claim against the evidence, preventing hallucinations.
 - **Explainability:** Displays confidence scores, reasoning, and source citations.
 - **High Performance:** Designed to run entirely locally in under 3 seconds.
@@ -12,9 +12,10 @@ A modular, local-first AI agent designed to detect factual claims in social medi
 ## 📁 Project Structure
 - `app/main.py`: The Streamlit User Interface.
 - `app/detector.py`: AI Module for classifying text as facts or opinions.
-- `app/retriever.py`: Module for interacting with the Wikipedia API.
+- `app/retriever.py`: Module for searching the web and extracting evidence snippets.
 - `app/generator.py`: NLI Logic module for producing the final True/False/Unverifiable assessment.
 - `data/sample_claims.json`: Test data for evaluation.
+- `notebooks/colab_fact_check_bot.ipynb`: Standalone Colab notebook of the full pipeline.
 
 ## 🛠️ Setup Instructions
 1. Clone this repository.
@@ -41,9 +42,9 @@ When running our `app/detector.py` on a dataset of 100 social media posts:
 - **F1-Score:** The harmonic mean of Precision and Recall. It gives us a single number to grade the overall accuracy of our detector.
 
 ### 2. Evidence Retrieval Metrics
-When our `app/retriever.py` searches Wikipedia:
-- **Mean Reciprocal Rank (MRR):** If Wikipedia returns 5 search results, is the correct page the 1st one, or the 4th one? MRR scores the retriever based on how high up the correct page ranks.
-- **Recall@K:** Did the correct evidence appear in the top *K* (e.g., top 3) sentences we fetched? 
+When our `app/retriever.py` searches the web:
+- **Mean Reciprocal Rank (MRR):** If DuckDuckGo returns 5 search results, is the correct website the 1st one, or the 4th one? MRR scores the retriever based on how high up the correct page ranks.
+- **Recall@K:** Did the correct evidence appear in the top *K* (e.g., top 3) search snippets we fetched? 
 
 ### 3. Response Generation Metrics
 How do we know our `app/generator.py` is telling the truth?
