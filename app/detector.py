@@ -3,13 +3,10 @@ from transformers import pipeline
 class ClaimDetector:
     def __init__(self):
         print("Loading standard Zero-Shot model (BART)...")
-        # We upgraded to facebook/bart-large-mnli. It is the absolute gold standard 
-        # for zero-shot text classification and doesn't get confused as easily!
         self.classifier = pipeline("zero-shot-classification", model="facebook/bart-large-mnli")
         
         self.labels = ["factual claim", "personal opinion"]
-        
-        # Heuristics: A list of words that strongly indicate an opinion
+
         self.opinion_indicators = [
             "i think", "i feel", "i believe", "in my opinion", 
             "best", "worst", "love", "hate", "honestly", "beautiful", "terrible"
@@ -18,13 +15,11 @@ class ClaimDetector:
     def detect(self, text):
         text_lower = text.lower()
         
-        # 1. Rule-Based Preprocessing
         for indicator in self.opinion_indicators:
             if indicator in text_lower:
                 print(f"[{text}] -> (Rule-based: '{indicator}' detected) -> personal opinion")
                 return False
                 
-        # 2. AI Zero-Shot Classification
         result = self.classifier(text, candidate_labels=self.labels)
         
         top_label = result["labels"][0]
